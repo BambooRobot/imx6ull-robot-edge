@@ -1,11 +1,8 @@
 FROM jenkins/jenkins:lts-jdk17
 
 USER root
-RUN apt-get update && apt-get install -y --no-install-recommends \
-    docker.io \
-    git \
-    curl \
-    ca-certificates \
-    && rm -rf /var/lib/apt/lists/*
+# CLI only (controller talks to host dockerd via /var/run/docker.sock)
+COPY --from=docker:27-cli /usr/local/bin/docker /usr/local/bin/docker
+RUN docker --version
 
 USER jenkins
