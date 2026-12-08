@@ -1,9 +1,9 @@
 services:
   jenkins:
-    build:
-      context: .
-      dockerfile: Dockerfile.controller
-    image: imx-robot-edge-jenkins:local
+    # Official image — avoids slow local rebuild when Hub is flaky.
+    # Docker Pipeline needs a docker CLI; install once inside the container
+    # (see bootstrap.md) or rebuild with Dockerfile.controller when network is good.
+    image: jenkins/jenkins:lts-jdk17
     container_name: imx-robot-edge-jenkins
     user: root
     ports:
@@ -16,8 +16,6 @@ services:
       - ../..:/workspace/imx6ull-robot-edge:ro
     environment:
       - JAVA_OPTS=-Djenkins.install.runSetupWizard=true
-    group_add:
-      - "0"
     restart: unless-stopped
 
 volumes:

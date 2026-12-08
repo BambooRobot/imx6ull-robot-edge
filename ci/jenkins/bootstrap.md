@@ -14,7 +14,10 @@ Bootlin 工具链通过挂载宿主机 `/home/yx/tools` → 容器 `/opt/host-to
 
 ```bash
 cd /home/yx/桌面/imx6ull-robot-edge/ci/jenkins
-docker compose up -d --build
+# Hub 慢时可用镜像：
+# docker pull docker.m.daocloud.io/jenkins/jenkins:lts-jdk17
+# docker tag docker.m.daocloud.io/jenkins/jenkins:lts-jdk17 jenkins/jenkins:lts-jdk17
+docker compose up -d
 docker compose logs -f jenkins
 ```
 
@@ -26,7 +29,7 @@ docker exec imx-robot-edge-jenkins cat /var/jenkins_home/secrets/initialAdminPas
 
 安装推荐插件，创建管理员。
 
-## 2. Extra plugins
+## 2. Extra plugins + Docker CLI
 
 Manage Jenkins → Plugins：
 
@@ -35,7 +38,18 @@ Manage Jenkins → Plugins：
 - Git
 - GitHub Branch Source（建议）
 
-Controller 需要能跑 `docker`（compose 已挂 `docker.sock`，镜像内带 docker CLI）。
+Controller 已挂 `docker.sock`，还需要 **docker CLI**（`Jenkinsfile` 的 `dockerfile` agent 依赖它）：
+
+```bash
+# 从镜像拷贝 CLI（Hub 慢可用 daoCloud）
+docker pull docker.m.daocloud.io/library/docker:27-cli
+docker tag docker.m.daocloud.io/library/docker:27-cli docker:27-cli
+docker create --name dcli docker:27-cli
+docker cp dcli:/usr/local/bin/docker /tmp/docker-cli
+docker rm dcli
+docker cp /tmp/docker-cli imx-robot-edge-jenkins:/usr/local/bin/docker
+docker exec imx-robot-edge-jenkins docker version
+```
 
 ## 3. Create Multibranch Pipeline
 
