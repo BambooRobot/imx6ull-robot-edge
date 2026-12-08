@@ -1,6 +1,6 @@
-#include "robot_edge/control/controller.hpp"
-
 #include <gtest/gtest.h>
+
+#include "robot_edge/control/controller.hpp"
 
 TEST(ControllerTest, MovesTowardGoal) {
   robot_edge::Controller c;

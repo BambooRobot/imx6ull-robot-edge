@@ -1,6 +1,6 @@
-#include "robot_edge/core/state_machine.hpp"
-
 #include <gtest/gtest.h>
+
+#include "robot_edge/core/state_machine.hpp"
 
 TEST(StateMachineTest, StartAndFault) {
   robot_edge::StateMachine sm;

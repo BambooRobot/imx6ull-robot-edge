@@ -26,7 +26,9 @@ const char* LevelName(LogLevel level) {
 
 }  // namespace
 
-void SetLogLevel(LogLevel level) { g_level = level; }
+void SetLogLevel(LogLevel level) {
+  g_level = level;
+}
 
 LogLevel ParseLogLevel(const std::string& text) {
   if (text == "debug") return LogLevel::kDebug;
@@ -40,9 +42,9 @@ void Log(LogLevel level, const std::string& message) {
     return;
   }
   using clock = std::chrono::system_clock;
-  const auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(
-                      clock::now().time_since_epoch())
-                      .count();
+  const auto ms =
+      std::chrono::duration_cast<std::chrono::milliseconds>(clock::now().time_since_epoch())
+          .count();
   std::lock_guard<std::mutex> lock(g_mu);
   std::cerr << ms << " [" << LevelName(level) << "] " << message << '\n';
 }

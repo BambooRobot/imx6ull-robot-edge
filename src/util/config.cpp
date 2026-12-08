@@ -20,8 +20,8 @@ std::string Trim(const std::string& in) {
   return in.substr(b, e - b);
 }
 
-double RequireDouble(const std::unordered_map<std::string, std::string>& m,
-                     const std::string& key, double fallback) {
+double RequireDouble(const std::unordered_map<std::string, std::string>& m, const std::string& key,
+                     double fallback) {
   auto it = m.find(key);
   if (it == m.end()) {
     return fallback;
@@ -29,8 +29,8 @@ double RequireDouble(const std::unordered_map<std::string, std::string>& m,
   return std::stod(it->second);
 }
 
-int RequireInt(const std::unordered_map<std::string, std::string>& m,
-               const std::string& key, int fallback) {
+int RequireInt(const std::unordered_map<std::string, std::string>& m, const std::string& key,
+               int fallback) {
   auto it = m.find(key);
   if (it == m.end()) {
     return fallback;
@@ -47,7 +47,7 @@ std::unordered_map<std::string, std::string> ParseSimpleYaml(const std::string& 
   while (std::getline(ss, line)) {
     auto hash = line.find('#');
     if (hash != std::string::npos) {
-      line = line.substr(0, hash);
+      line.resize(hash);
     }
     line = Trim(line);
     if (line.empty()) {

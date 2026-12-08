@@ -12,7 +12,9 @@ namespace robot_edge {
 
 HealthServer::HealthServer(int port) : port_(port) {}
 
-HealthServer::~HealthServer() { Stop(); }
+HealthServer::~HealthServer() {
+  Stop();
+}
 
 void HealthServer::Start() {
   if (running_.exchange(true)) {
@@ -28,7 +30,7 @@ void HealthServer::Stop() {
   // Unblock accept with a self-connect.
   int poke = ::socket(AF_INET, SOCK_STREAM, 0);
   if (poke >= 0) {
-    sockaddr_in addr {};
+    sockaddr_in addr{};
     addr.sin_family = AF_INET;
     addr.sin_port = htons(static_cast<uint16_t>(port_));
     addr.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
@@ -52,14 +54,10 @@ std::string HealthServer::BuildBody() const {
     s = snapshot_;
   }
   std::ostringstream oss;
-  oss << '{'
-      << "\"ok\":" << (s.ok ? "true" : "false") << ','
-      << "\"state\":\"" << s.state << "\","
-      << "\"tick\":" << s.tick << ','
-      << "\"pose\":{\"x\":" << s.pose_x << ",\"y\":" << s.pose_y << ",\"yaw\":" << s.pose_yaw
-      << "},"
-      << "\"cmd\":{\"vx\":" << s.cmd_vx << ",\"vyaw\":" << s.cmd_vyaw << '}'
-      << '}';
+  oss << '{' << "\"ok\":" << (s.ok ? "true" : "false") << ',' << "\"state\":\"" << s.state << "\","
+      << "\"tick\":" << s.tick << ',' << "\"pose\":{\"x\":" << s.pose_x << ",\"y\":" << s.pose_y
+      << ",\"yaw\":" << s.pose_yaw << "},"
+      << "\"cmd\":{\"vx\":" << s.cmd_vx << ",\"vyaw\":" << s.cmd_vyaw << '}' << '}';
   return oss.str();
 }
 
@@ -72,7 +70,7 @@ void HealthServer::ThreadMain() {
   int yes = 1;
   setsockopt(server_fd, SOL_SOCKET, SO_REUSEADDR, &yes, sizeof(yes));
 
-  sockaddr_in addr {};
+  sockaddr_in addr{};
   addr.sin_family = AF_INET;
   addr.sin_addr.s_addr = htonl(INADDR_ANY);
   addr.sin_port = htons(static_cast<uint16_t>(port_));

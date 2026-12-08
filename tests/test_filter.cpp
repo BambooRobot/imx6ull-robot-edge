@@ -1,6 +1,6 @@
-#include "robot_edge/sensing/simple_filter.hpp"
-
 #include <gtest/gtest.h>
+
+#include "robot_edge/sensing/simple_filter.hpp"
 
 TEST(FilterTest, InitializesFromFirstSample) {
   robot_edge::SimpleFilter filter(0.5);

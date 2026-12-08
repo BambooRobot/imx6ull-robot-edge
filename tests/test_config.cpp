@@ -1,6 +1,6 @@
-#include "robot_edge/util/config.hpp"
-
 #include <gtest/gtest.h>
+
+#include "robot_edge/util/config.hpp"
 
 TEST(ConfigTest, ParsesSimpleYaml) {
   const auto kv = robot_edge::ParseSimpleYaml("control_hz: 25\n# comment\nlog_level: debug\n");

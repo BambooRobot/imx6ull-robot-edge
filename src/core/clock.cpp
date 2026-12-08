@@ -4,7 +4,9 @@
 
 namespace robot_edge {
 
-SteadyClock::TimePoint SteadyClock::Now() { return std::chrono::steady_clock::now(); }
+SteadyClock::TimePoint SteadyClock::Now() {
+  return std::chrono::steady_clock::now();
+}
 
 double SteadyClock::SecondsSince(TimePoint start) {
   return std::chrono::duration<double>(Now() - start).count();

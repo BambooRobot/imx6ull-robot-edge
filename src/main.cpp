@@ -1,3 +1,10 @@
+#include <atomic>
+#include <csignal>
+#include <cstdlib>
+#include <cstring>
+#include <sstream>
+#include <string>
+
 #include "robot_edge/control/controller.hpp"
 #include "robot_edge/core/clock.hpp"
 #include "robot_edge/core/state_machine.hpp"
@@ -8,18 +15,13 @@
 #include "robot_edge/util/config.hpp"
 #include "robot_edge/util/logger.hpp"
 
-#include <atomic>
-#include <csignal>
-#include <cstdlib>
-#include <cstring>
-#include <sstream>
-#include <string>
-
 namespace {
 
 std::atomic<bool> g_run{true};
 
-void OnSignal(int) { g_run = false; }
+void OnSignal(int) {
+  g_run = false;
+}
 
 std::string GetArg(int argc, char** argv, const char* key, const char* fallback) {
   for (int i = 1; i + 1 < argc; ++i) {
@@ -87,8 +89,8 @@ int main(int argc, char** argv) {
 
     if (tick % static_cast<std::uint64_t>(cfg.control_hz) == 0) {
       std::ostringstream oss;
-      oss << "tick=" << tick << " pose=(" << pose.x << "," << pose.y << "," << pose.yaw
-          << ") cmd=(" << cmd.vx << "," << cmd.vyaw << ")";
+      oss << "tick=" << tick << " pose=(" << pose.x << "," << pose.y << "," << pose.yaw << ") cmd=("
+          << cmd.vx << "," << cmd.vyaw << ")";
       robot_edge::LogInfo(oss.str());
     }
 

@@ -1,6 +1,9 @@
 services:
   jenkins:
-    image: jenkins/jenkins:lts-jdk17
+    build:
+      context: .
+      dockerfile: Dockerfile.controller
+    image: imx-robot-edge-jenkins:local
     container_name: imx-robot-edge-jenkins
     user: root
     ports:
@@ -9,9 +12,12 @@ services:
     volumes:
       - jenkins_home:/var/jenkins_home
       - /var/run/docker.sock:/var/run/docker.sock
+      - /home/yx/tools:/home/yx/tools:ro
       - ../..:/workspace/imx6ull-robot-edge:ro
     environment:
       - JAVA_OPTS=-Djenkins.install.runSetupWizard=true
+    group_add:
+      - "0"
     restart: unless-stopped
 
 volumes:

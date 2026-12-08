@@ -46,8 +46,11 @@ feature 分支 → 开 PR → Jenkins Multibranch 跑 CI（轮询）
 Jenkins 启动与 Multibranch 配置见 [ci/jenkins/bootstrap.md](ci/jenkins/bootstrap.md)。
 
 ```bash
-cd ci/jenkins && docker compose up -d
+cd ci/jenkins && docker compose up -d --build
 ```
+
+PR 默认流水线：**代码检查**（`scripts/check.sh`）+ **host 编译/单测**。  
+armhf 打包为参数 **`BUILD_PACKAGE`**（默认关闭）；需要产物时再勾选。
 
 > GitHub 云端打不到本机 `localhost:8080`，MVP 用 **Poll SCM**。要秒级触发再上 cloudflared/ngrok Webhook。
 
@@ -64,15 +67,14 @@ cd ci/jenkins && docker compose up -d
 
 ## 交叉编译说明
 
-默认 `CROSS_COMPILE=arm-linux-gnueabihf-`。若使用 Arm 官方包（`arm-none-linux-gnueabihf-`）：
+IMX6ULL（Debian 11 / 较老 glibc）**不要用** Ubuntu 24.04 自带的 `g++-arm-linux-gnueabihf`（会要 `GLIBC_2.38`）。  
+用 Bootlin 2020.08（glibc 2.31 系）：
 
 ```bash
-export CROSS_COMPILE=arm-none-linux-gnueabihf-
-export PATH="$HOME/tools/arm-gnu-toolchain/bin:$PATH"
+export PATH="$HOME/tools/armv7-eabihf--glibc--stable-2020.08-1/bin:$PATH"
+export CROSS_COMPILE=arm-linux-
 ./scripts/build.sh armhf && ./scripts/package.sh armhf
 ```
-
-Ubuntu 可装：`sudo apt install g++-arm-linux-gnueabihf ninja-build`。
 
 ## 车载/机器人扩展方向
 

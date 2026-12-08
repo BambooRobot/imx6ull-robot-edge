@@ -8,9 +8,12 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     g++ \
     g++-arm-linux-gnueabihf \
     binutils-arm-linux-gnueabihf \
+    clang-format \
+    cppcheck \
     file \
     curl \
     python3 \
+    ripgrep \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /workspace

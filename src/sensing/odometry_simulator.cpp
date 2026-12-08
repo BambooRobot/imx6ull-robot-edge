@@ -4,8 +4,7 @@
 
 namespace robot_edge {
 
-OdometrySimulator::OdometrySimulator(double noise_std)
-    : noise_std_(noise_std), seed_(13) {}
+OdometrySimulator::OdometrySimulator(double noise_std) : noise_std_(noise_std), seed_(13) {}
 
 double OdometrySimulator::NextNoise() {
   seed_ = seed_ * 1664525u + 1013904223u;
