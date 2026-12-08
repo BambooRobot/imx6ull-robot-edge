@@ -1,0 +1,9 @@
+# Robot edge agent config (simple key: value YAML subset)
+control_hz: 50
+imu_noise: 0.02
+odom_noise: 0.01
+filter_alpha: 0.2
+max_linear_vel: 0.4
+max_angular_vel: 1.0
+health_port: 8088
+log_level: info
